@@ -1,0 +1,122 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ── Fonts ── */
+@font-face {
+  font-family: "Sora";
+  src: url("/assets/fonts/Sora.woff2") format("woff2");
+  font-weight: 100 800;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "General Sans";
+  src: url("/assets/fonts/GeneralSans.woff2") format("woff2");
+  font-weight: 200 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@layer base {
+  :root {
+    --radius: 0.5rem;
+
+    /* ── Core Navy / Cyan Security Palette ── */
+    --background: 0.13 0.018 260;
+    --foreground: 0.94 0.01 240;
+
+    --card: 0.16 0.022 255;
+    --card-foreground: 0.94 0.01 240;
+
+    --popover: 0.18 0.025 255;
+    --popover-foreground: 0.94 0.01 240;
+
+    --primary: 0.72 0.16 196;
+    --primary-foreground: 0.1 0.02 260;
+
+    --secondary: 0.2 0.03 255;
+    --secondary-foreground: 0.88 0.01 240;
+
+    --muted: 0.19 0.025 255;
+    --muted-foreground: 0.6 0.04 240;
+
+    --accent: 0.72 0.16 196;
+    --accent-foreground: 0.1 0.02 260;
+
+    --destructive: 0.62 0.22 25;
+    --destructive-foreground: 0.98 0.005 0;
+
+    --border: 0.25 0.035 255;
+    --input: 0.22 0.03 255;
+    --ring: 0.72 0.16 196;
+
+    /* ── Risk Colors ── */
+    --safe: 0.72 0.18 145;
+    --safe-foreground: 0.12 0.02 160;
+    --suspicious: 0.76 0.19 65;
+    --suspicious-foreground: 0.12 0.02 60;
+    --malware: 0.62 0.22 25;
+    --malware-foreground: 0.98 0.005 0;
+
+    /* ── Charts ── */
+    --chart-1: 0.72 0.16 196;
+    --chart-2: 0.72 0.18 145;
+    --chart-3: 0.76 0.19 65;
+    --chart-4: 0.62 0.22 25;
+    --chart-5: 0.65 0.15 280;
+
+    /* ── Sidebar ── */
+    --sidebar: 0.11 0.02 260;
+    --sidebar-foreground: 0.94 0.01 240;
+    --sidebar-primary: 0.72 0.16 196;
+    --sidebar-primary-foreground: 0.1 0.02 260;
+    --sidebar-accent: 0.18 0.025 255;
+    --sidebar-accent-foreground: 0.88 0.01 240;
+    --sidebar-border: 0.22 0.03 255;
+    --sidebar-ring: 0.72 0.16 196;
+
+    /* ── Glow ── */
+    --glow-primary: oklch(0.72 0.16 196 / 0.25);
+    --glow-safe: oklch(0.72 0.18 145 / 0.2);
+    --glow-suspicious: oklch(0.76 0.19 65 / 0.2);
+    --glow-malware: oklch(0.62 0.22 25 / 0.2);
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  html {
+    color-scheme: dark;
+  }
+
+  body {
+    @apply bg-background text-foreground font-body;
+    background-image:
+      linear-gradient(oklch(0.72 0.16 196 / 0.03) 1px, transparent 1px),
+      linear-gradient(90deg, oklch(0.72 0.16 196 / 0.03) 1px, transparent 1px);
+    background-size: 40px 40px;
+    min-height: 100vh;
+  }
+}
+
+@layer utilities {
+  .text-safe { color: oklch(var(--safe)); }
+  .text-suspicious { color: oklch(var(--suspicious)); }
+  .text-malware { color: oklch(var(--malware)); }
+  .bg-safe { background-color: oklch(var(--safe)); }
+  .bg-suspicious { background-color: oklch(var(--suspicious)); }
+  .bg-malware { background-color: oklch(var(--malware)); }
+  .bg-safe-subtle { background-color: oklch(var(--safe) / 0.12); }
+  .bg-suspicious-subtle { background-color: oklch(var(--suspicious) / 0.12); }
+  .bg-malware-subtle { background-color: oklch(var(--malware) / 0.12); }
+  .border-safe { border-color: oklch(var(--safe) / 0.4); }
+  .border-suspicious { border-color: oklch(var(--suspicious) / 0.4); }
+  .border-malware { border-color: oklch(var(--malware) / 0.4); }
+  .glow-primary { box-shadow: 0 0 20px var(--glow-primary); }
+  .glow-safe { box-shadow: 0 0 16px var(--glow-safe); }
+  .glow-suspicious { box-shadow: 0 0 16px var(--glow-suspicious); }
+  .glow-malware { box-shadow: 0 0 16px var(--glow-malware); }
+}
